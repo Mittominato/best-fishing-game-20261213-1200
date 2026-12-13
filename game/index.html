@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Lake — One Good Day of Fishing</title>
+<meta name="description" content="A day-based fishing game: cast from a lantern-lit dock, fight 24 species, fill the logbook, sell the basket, and upgrade your gear.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="game-shell">
+  <canvas id="lake-canvas" width="1280" height="720" aria-label="Lantern Lake fishing scene"></canvas>
+
+  <header id="hud-bar">
+    <div class="hud-brand">🏮 Lantern Lake</div>
+    <div class="hud-chip" id="hud-day">Day 1</div>
+    <div class="hud-chip" id="hud-clock">Dawn 06:00</div>
+    <div class="hud-chip hud-coins" id="hud-coins">🪙 0</div>
+    <div class="hud-chip" id="hud-caught">🎣 Caught today: 0</div>
+    <div class="hud-chip" id="hud-basket">🧺 Basket 0/8</div>
+    <nav id="hud-buttons">
+      <button id="btn-shop" title="Shop (B)">🛒 Shop</button>
+      <button id="btn-log" title="Day logbook (L)">📖 Logbook</button>
+      <button id="btn-album" title="Species album (A)">🐟 Album</button>
+      <button id="btn-help" title="How to play (H)">❓</button>
+      <button id="btn-sound" title="Sound on/off (M)">🔊</button>
+    </nav>
+  </header>
+
+  <div id="order-chip" title="Today's villager order"></div>
+  <div id="toast" role="status"></div>
+
+  <div id="power-wrap" aria-hidden="true">
+    <div class="meter-label">Cast power — release in the green!</div>
+    <div id="power-track">
+      <div id="power-sweet"></div>
+      <div id="power-fill"></div>
+    </div>
+  </div>
+
+  <div id="tension-wrap" aria-hidden="true">
+    <div class="meter-label" id="tension-label">Line tension</div>
+    <div class="meter-track"><div id="tension-fill"></div></div>
+    <div class="meter-row">
+      <span>Fish stamina</span>
+      <div class="meter-track meter-small"><div id="stamina-fill"></div></div>
+      <span>Reeled in</span>
+      <div class="meter-track meter-small"><div id="distance-fill"></div></div>
+    </div>
+  </div>
+
+  <footer id="bottom-bar">
+    <div id="spot-tabs"></div>
+    <div id="action-prompt">Hold SPACE to cast</div>
+  </footer>
+
+  <section id="panel-overlay" style="display:none">
+    <div id="panel-card">
+      <div id="panel-head">
+        <h2 id="panel-title">Panel</h2>
+        <button id="panel-close" title="Close (Esc)">✕</button>
+      </div>
+      <div id="panel-content"></div>
+    </div>
+  </section>
+
+  <section id="card-overlay" style="display:none"></section>
+</main>
+<noscript><p style="color:#fff;text-align:center;padding:2rem">Lantern Lake needs JavaScript to cast a line.</p></noscript>
+<script type="module" src="js/game-loop.js"></script>
+</body>
+</html>
